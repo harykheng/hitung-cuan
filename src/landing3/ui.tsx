@@ -1,9 +1,9 @@
-import type { CSSProperties, ReactNode } from 'react'
+import { useEffect, useState, type CSSProperties, type ReactNode } from 'react'
 import { useSource } from '../lib/source'
 import { trackCta, type CtaLocation } from '../lib/track'
-import { generalMessage, waLink } from '../lib/whatsapp'
+import { generalMessage, trialMessage, waLink } from '../lib/whatsapp'
 import { WhatsAppIcon } from '../components/ui'
-import { CTA_LABEL, type ScreenSlot } from './content'
+import { CTA_LABEL, CTA_LABEL_TRIAL, type ScreenSlot } from './content'
 
 /** Set properti CSS kustom (--b, --r, ...) tanpa error tipe. */
 export const vars = (v: Record<string, string | number>) => v as CSSProperties
@@ -21,18 +21,21 @@ export function Wrap({ children, className = '' }: { children: ReactNode; classN
 export function Cta({
   lokasi,
   children = CTA_LABEL,
+  message,
   size = 'lg',
   className = '',
 }: {
   lokasi: CtaLocation
   children?: ReactNode
+  /** Teks pesan WhatsApp. Tanpa ini: pesan bawaan dengan kode sumber (generalMessage). */
+  message?: string
   size?: 'sm' | 'lg' | 'xl'
   className?: string
 }) {
   const source = useSource()
   return (
     <a
-      href={waLink(generalMessage(source))}
+      href={waLink(message ?? generalMessage(source))}
       target="_blank"
       rel="noopener noreferrer"
       onClick={() => trackCta(lokasi)}
@@ -43,6 +46,50 @@ export function Cta({
       <WhatsAppIcon className="cta-icon" />
       <span className="cta-label">{children}</span>
       <span className="sr-only"> lewat WhatsApp</span>
+    </a>
+  )
+}
+
+/**
+ * Tombol WhatsApp kecil mengambang di pojok kanan bawah: muncul setelah 30% halaman digulir, hilang lagi di atasnya.
+ * Tautan dan pesan sama dengan tombol utama hero dan penutup. Warna dan bidang kuning saat disentuh sama dengan Cta.
+ * Saat tersembunyi memakai visibility: hidden, jadi tidak bisa difokus dan tidak dibacakan. Di HTML prerender dan tanpa JS
+ * tombol ini tersembunyi; saat panel Menu terbuka juga disembunyikan (CSS).
+ */
+export function WaFloat() {
+  const [on, setOn] = useState(false)
+  useEffect(() => {
+    let frame = 0
+    const check = () => {
+      frame = 0
+      const el = document.documentElement
+      const max = el.scrollHeight - window.innerHeight
+      setOn(max > 0 && window.scrollY / max >= 0.3)
+    }
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(check)
+    }
+    check()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
+  }, [])
+  return (
+    <a
+      href={waLink(trialMessage())}
+      target="_blank"
+      rel="noopener noreferrer"
+      onClick={() => trackCta('mengambang')}
+      data-fill
+      className={`cta wa-float${on ? ' is-on' : ''}`}
+    >
+      <span className="cta-fill" aria-hidden="true" />
+      <WhatsAppIcon className="wa-float-icon" />
+      <span className="sr-only">{CTA_LABEL_TRIAL} lewat WhatsApp</span>
     </a>
   )
 }

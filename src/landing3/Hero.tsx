@@ -1,6 +1,7 @@
 import { InAppWaHelp } from '../components/ui'
 import { TRIAL_DAYS } from '../config'
-import { HERO_SCREEN } from './content'
+import { trialMessage } from '../lib/whatsapp'
+import { CTA_LABEL_TRIAL, HERO_SCREEN } from './content'
 import { ArrowDown, Cta, Shot, Wrap } from './ui'
 
 const LETTERS = 'ABCDEFGHIJKL'.split('')
@@ -51,7 +52,9 @@ export function Hero() {
 
         <div className="hero-act">
           <div className="hero-ctas">
-            <Cta lokasi="hero" />
+            <Cta lokasi="hero" message={trialMessage()}>
+              {CTA_LABEL_TRIAL}
+            </Cta>
             <a href="#cara-kerja" className="link-down">
               Lihat cara kerjanya <ArrowDown className="link-down-icon" />
             </a>

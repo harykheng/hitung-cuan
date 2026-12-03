@@ -18,7 +18,12 @@
  *  - Nomor WhatsApp dari src/config.ts (WA_NUMBER, sama dengan VITE_SUPPORT_WA di aplikasi).
  */
 
+import { TRIAL_DAYS } from '../config'
+
 export const CTA_LABEL = 'Tanya akses HitungCuan'
+
+/** Label tombol utama di hero dan penutup (permintaan pemilik, 3 Des 2026). Bar atas dan menu tetap "Tanya akses". */
+export const CTA_LABEL_TRIAL = `Minta akses coba gratis ${TRIAL_DAYS} hari`
 
 /**
  * Video panduan pemakaian di YouTube (dari pemilik, 26 Okt 2026). Sengaja hanya tautan yang dibuka di tab baru, bukan

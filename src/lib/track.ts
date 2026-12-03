@@ -13,6 +13,7 @@ export type CtaLocation =
   | 'faq'
   | 'penutup'
   | 'footer'
+  | 'mengambang'
   // Lokasi landing 1 (simulator, harga, bar bawah HP): tidak ada di landing 3, tetap di tipe untuk komponen lama.
   | 'simulator'
   | 'harga'

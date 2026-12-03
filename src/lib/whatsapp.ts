@@ -34,6 +34,15 @@ export function generalMessage(source: string): string {
   )
 }
 
+/**
+ * Pesan tombol "Minta akses coba gratis" (hero, penutup, tombol mengambang; permintaan pemilik, 3 Des 2026). Sengaja tanpa
+ * baris "Kode: HC-...": pesan berakhir di "Toko Shopee saya: " supaya seller langsung mengetik nama tokonya. Akibatnya
+ * chat dari tiga tombol ini tidak membawa kode sumber; klik tetap tercatat per sumber di Umami (cta_click).
+ */
+export function trialMessage(): string {
+  return `Halo Hary, saya mau coba HitungCuan gratis ${TRIAL_DAYS} hari. Toko Shopee saya: `
+}
+
 export function multiStoreMessage(source: string): string {
   return withCode(['Halo admin HitungCuan, saya punya lebih dari satu toko Shopee dan mau tanya soal HitungCuan.'], source)
 }

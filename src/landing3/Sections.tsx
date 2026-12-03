@@ -4,8 +4,8 @@ import { APP_URL, LYNK_LABEL, LYNK_URL, PRICE_MONTHLY, PRICE_YEARLY, REPLY_PROMI
 import { rp } from '../lib/format'
 import { useSource } from '../lib/source'
 import { trackCta } from '../lib/track'
-import { generalMessage, waLink } from '../lib/whatsapp'
-import { GUIDE_VIDEO, PREVIEW_SCREENS } from './content'
+import { generalMessage, trialMessage, waLink } from '../lib/whatsapp'
+import { CTA_LABEL_TRIAL, GUIDE_VIDEO, PREVIEW_SCREENS } from './content'
 import { ArrowDown, BrowserIcon, Cta, ExternalIcon, PlusMinus, Shot, SkipIcon, StoreIcon, Wrap } from './ui'
 
 /* ---------- Yang bisa dicek: daftar indeks selebar halaman ---------- */
@@ -445,7 +445,9 @@ export function Closing() {
         <p className="closing-sub">Tanyakan akses HitungCuan lewat WhatsApp.</p>
         <div className="closing-act">
           <span className="closing-cell" data-closing-cell>
-            <Cta lokasi="penutup" size="xl" />
+            <Cta lokasi="penutup" size="xl" message={trialMessage()}>
+              {CTA_LABEL_TRIAL}
+            </Cta>
             <span className="closing-handle" aria-hidden="true" />
           </span>
         </div>

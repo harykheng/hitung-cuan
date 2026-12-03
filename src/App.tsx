@@ -5,6 +5,7 @@ import { Hero } from './landing3/Hero'
 import { Problem } from './landing3/Problem'
 import { Saring } from './landing3/Saring'
 import { Checks, Closing, Faq, Footer, Preview, Pricing, Privacy, Steps } from './landing3/Sections'
+import { WaFloat } from './landing3/ui'
 import './landing3/landing3.css'
 import { SourceProvider } from './lib/source'
 import { trackVisit, watchScrollDepth } from './lib/track'
@@ -50,6 +51,7 @@ export default function App() {
           <Closing />
         </main>
         <Footer />
+        <WaFloat />
       </div>
     </SourceProvider>
   )
