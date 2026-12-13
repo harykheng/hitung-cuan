@@ -95,6 +95,26 @@ sampai 16 event (tampilan halaman, `kunjungan`, gulir, klik).
 (Threads). Browser bawaan TikTok dan Threads sering tidak mengirim halaman asal, jadi tanpa kode kunjungan tercatat
 sebagai langsung. Untuk video tentang simulator: `/?src=tt02#simulator`.
 
+## Alamat pendek /coba dan /kartu
+
+`hitungcuan.studioharel.id/coba` (bio TikTok) dan `hitungcuan.studioharel.id/kartu` (QR di kartu paket) meneruskan
+pengunjung ke link uji coba aplikasi (`https://app.studioharel.id/#/coba?kode=...`). Alamat pendeknya sudah dicetak dan
+**tidak boleh berubah**; yang berganti tiap ±30 hari (atau setelah 50 orang daftar) hanya link tujuannya.
+
+Kedua link tujuan ada di satu tempat: **`public/_redirects`**, baris `/coba` dan `/kartu`.
+
+**Cara mengganti (1 langkah):** buka `public/_redirects`, ganti link di baris `/coba` (dengan link "Bio TikTok" dari halaman
+Pengelola) atau di baris `/kartu` (dengan link "Kartu Harel"), lalu commit ke main. Cloudflare deploy ulang otomatis dan
+alamat pendek langsung menuju link baru. Baris `/coba/` dan `/kartu/` di bawahnya tidak perlu diubah.
+
+- Redirect-nya 302 (sementara), bukan 301: 301 disimpan browser, sehingga orang yang pernah membuka alamat itu akan terus
+  dikirim ke link lama.
+- Bagian `#/coba?kode=...` ikut sampai tujuan. Kalau TikTok menambah parameter (misalnya `/coba?ttclid=...`), parameter itu
+  ditaruh sebelum `#`, jadi `kode` tidak terganggu.
+- Tidak ada halaman HTML di `/coba` atau `/kartu` (Cloudflare langsung menjawab 302), jadi tidak ada yang bisa diindeks,
+  dan kunjungan ke dua alamat ini tidak tercatat di Umami.
+- Selama link masih placeholder (`kode=GANTI-...`), `npm run build` menampilkan peringatan.
+
 ## Halaman Syarat Layanan dan Kebijakan Privasi
 
 `public/syarat/index.html` dan `public/privasi/index.html` adalah halaman statis tanpa JavaScript (disalin apa adanya ke
