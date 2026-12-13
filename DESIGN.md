@@ -52,6 +52,11 @@ typography:
     fontWeight: 400
     lineHeight: 1.625
     fontFeature: "tnum"
+  mono:
+    fontFamily: "JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, monospace"
+    fontSize: "0.75rem"
+    fontWeight: 500
+    lineHeight: 1.5
   small:
     fontFamily: "Plus Jakarta Sans, ui-sans-serif, system-ui, sans-serif"
     fontSize: "0.875rem"
@@ -146,6 +151,169 @@ Dial: ENERGY 2 / RHYTHM 2 / MOTION 2
 - **ENERGY 2.** Hero kini terang dan tenang. Yang paling keras tinggal judul Parkinsans 800 setinggi 3,6 rem, frasa jawaban bertinta dengan sorotan peach, dan tombol ember. Confetti dan judul yang naik per kata sudah dibuang. Sebelumnya (bidang indigo jenuh) nilainya 3.
 - **RHYTHM 2.** Grid, container, dan tangga jarak konsisten. Komposisi bagian berbeda-beda secara sengaja: kalimat besar (Masalah), alat (Simulator), baris bergantian (Hasil), cerita pembuat + daftar bukti (Tentang), langkah bernomor (Cara Kerja), dua kolom (Harga), akordeon (FAQ). Ukuran jarak ada tiga (`sm`, `md`, `lg`) dan nada latar bergantian paper, tint, canvas.
 - **MOTION 2.** Gerak menandai jawaban yang datang atau status yang berubah (lihat bagian Gerak). Tidak ada paralaks, koreografi gulir, atau gerak yang berulang tanpa henti.
+
+## Landing 3 (branch `landing-3`, 21 Okt 2026)
+
+Alternatif ketiga untuk brief pemilik ("Prompt Landing Page HitungCuan", Okt 2026), dikerjakan dengan skill `awwwards`
+dari repo `juliobsz/skills` (dibaca dari salinan sementara di luar repo, tidak dipasang). Permintaan pemilik: UI dan UX
+harus berbeda dari `main` dan `landing-2`, ke arah situs Awwwards. Isi brief, token warna, dan kedua font utama tetap;
+yang berubah adalah konsep, komposisi, tipografi skala besar, dan gerak. Kode ada di `src/landing3/`.
+
+**Kartu konsep**
+
+```
+Idea:        Halaman ini adalah lembar kerja: file export yang ruwet disaring sampai tinggal satu jawaban.
+Metaphor:    Spreadsheet export Seller Centre: huruf kolom, bilah rumus, sel terpilih, kolom beku, tab lembar.
+Signature:   "Saring" (Saring.tsx + saring-driver.ts): lembar contoh tertahan selama lima bab. Kolom data pembeli
+             menyempit dan diarsir ("Tidak diambil"), kolom dari laporan lain masuk, baris dirangkum per produk
+             (Aman, Tipis, Rugi), lalu kursor sel membesar jadi satu angka "Untung bersih". Satu penggerak (--p1..--p4).
+Emotion:     "Oh, jadi file-ku dibaca begitu." Rapi, tenang, terkendali.
+Motion verb: dipilih lalu dirapikan (kursor sel berpindah, kolom menyempit, baris naik ke tempatnya).
+Screenshot:  Judul hero raksasa di atas garis kolom A sampai L, "untung bersih" di dalam kotak sel kuning.
+```
+
+Tiga konsep yang ditimbang (orisinalitas / kecocokan / kelayakan / mudah dipindah ke merek lain, makin kecil makin baik):
+
+| Konsep | Wilayah | Jangkar | O/K/L/P |
+|---|---|---|---|
+| **Saring: halaman sebagai lembar kerja** (dipilih) | bahan kerja | kolom export pesanan Shopee dan kolom pembeli yang tidak dipetakan parser aplikasi | 4 / 5 / 4 / 2 |
+| Sempoa: tiap produk satu baris manik yang bergeser ke untung atau rugi | budaya | sempoa yang dikenal seller Indonesia | 4 / 2 / 3 / 3 |
+| Satu angka raksasa yang berubah sepanjang halaman | sistem formal | angka untung bersih | 3 / 4 / 5 / 4 (terlalu dekat dengan "running balance" dan pita Rp100 landing 2) |
+
+**Beda dari `main` dan `landing-2`.** Tidak ada kartu putih bersudut 24px, stiker miring, nota tercetak, coretan "omzet",
+atau pita Rp100. Gantinya: grid 12 kolom yang terlihat (garis kolom dan huruf A sampai L), judul selebar layar, sudut 0
+untuk semua yang berbentuk sel (pil hanya untuk tombol WhatsApp), bidang indigo penuh untuk Privasi, tangga tiga langkah
+dengan panah "trace precedents", dinding galeri untuk screenshot, dan satu bagian bercerita yang tertahan saat digulir.
+
+**Uji generik.** Model lain dengan brief yang sama kemungkinan besar membuat hero dua kolom dengan mockup dashboard, tiga
+kartu manfaat sama besar, dan langkah 1-2-3 dalam kartu. Yang diubah: hero berupa poster tipografi, manfaat sebagai baris
+indeks selebar halaman (tiap baris tautan ke contoh layarnya), dan proses aplikasi diperlihatkan lewat lembar, bukan
+diceritakan dengan ikon.
+
+**Penyimpangan yang disengaja dari aturan dokumen ini** (hanya berlaku di landing 3; kalau pemilik memilih landing 3,
+bagian Gerak, Komponen, dan Dial di atas perlu ditulis ulang):
+
+- **Pustaka animasi:** GSAP (ScrollTrigger, SplitText) dan Lenis, dimuat terpisah lewat import dinamis setelah hidrasi
+  (±55 KB gzip). Lenis hanya untuk pointer halus tanpa reduced motion; layar sentuh memakai gulir bawaan.
+- **Gerak saat diam:** dua saja, keduanya bermakna. Kursor di bilah rumus hero berkedip, dan garis putus-putus di bingkai
+  screenshot kosong berjalan seperti rentang yang disalin (hanya saat terlihat). Garis putus-putus hilang begitu
+  screenshot asli dipasang. Lembar "Saring" sengaja diam saat tidak digulir. Semuanya mati di reduced motion.
+- **Kuning `sun` sebagai warna seleksi**, bukan hanya status "perlu perhatian": isi kotak sel terpilih (tembus 50%, atau
+  campuran multiply di lembar), bidang hover tombol WhatsApp (tinta di atas sun 12,07:1), dan penanda navigasi. Arti status
+  tetap utuh karena status selalu berupa stiker dengan kata dan ikon (Tipis, Belum lengkap).
+- **Font ketiga: JetBrains Mono** (400, 500, ±21 KB per berat) hanya untuk teks kecil berbentuk data: isi sel, huruf kolom,
+  bilah rumus, token file. Token `--font-mono`.
+- **Garis tipis di mana-mana** (grid lembar) adalah konsepnya, bukan gaya koran. Sudut 0 untuk sel, pil untuk CTA.
+- `@theme static` di `src/index.css`: landing 3 membaca token lewat `var(--color-*)` tanpa utility Tailwind, jadi semua
+  token harus selalu dikeluarkan. Nilai token tidak berubah.
+
+**Susunan:** bar atas (logo, Cara kerja, Yang bisa dicek, Harga, FAQ, "Tanya akses"; di HP panel Menu layar penuh) → Hero
+(poster di atas lembar) → Masalah (pernyataan dengan token file) → Saring (tint, momen khas) → Yang bisa dicek (indeks) →
+Cara kerja (paper, tangga) → Preview aplikasi (dinding galeri) → Privasi (bidang indigo) → Harga (lembar kecil) → FAQ → penutup (kursor sel
+berhenti di tombol) → footer (night-deep).
+
+**Keputusan pemilik, 23 Okt 2026: harga dan uji coba ditampilkan.** Menggantikan larangan harga di brief landing 2 dan 3,
+sesuai `LANDINGPAGE.md` di `shopee-profit-calc` (keputusan #1 dan #2). Bagian **Harga** (`#harga`, setelah Privasi, juga
+di navigasi) berbentuk lembar kecil: Uji coba Gratis 7 hari (kursor sel; 30 hari sampai 29 Okt 2026), Bulanan Rp69.000, Tahunan Rp599.000 (setara
+Rp49.917 per bulan, hemat Rp229.000), semua dari `src/config.ts`. Kalimat uji coba, tagihan, pembayaran ("untuk saat ini
+lewat chat admin di WhatsApp"), dan "tidak ada refund" sama dengan bagian Harga, FAQ, dan `/syarat/` di `main`; tidak ada
+janji baru. Uji coba juga disebut di hero (baris kepercayaan), Cara kerja, FAQ, pesan WhatsApp bawaan, dan meta
+description. Setelah uji coba atau langganan habis, akun otomatis menjadi **mode baca saja** (dikonfirmasi pemilik dan kode aplikasi,
+23 Okt 2026), bukan dinonaktifkan; FAQ, `/syarat/`, dan `/privasi/` sudah mengikuti. **Pembayaran lewat Lynk.id** (keputusan pemilik,
+26 Okt 2026): tautan resmi `LYNK_URL` di `src/config.ts`, ditulis lengkap di bagian Harga, FAQ, footer, dan `/syarat/`, lalu
+bukti bayar dikirim ke admin lewat WhatsApp. `/privasi/` menyebut Lynk.id sebagai pemroses pembayaran. Kalimat `/syarat/` "Kami hanya menerima pembayaran lewat
+halaman Lynk.id di atas" disetujui pemilik (26 Okt 2026): janji ini berlaku untuk semua admin, tanpa pengecualian
+transfer langsung. Di bagian Harga, Lynk.id tampil sebagai tombol kotak bergaris (bukan pil, supaya tidak bersaing
+dengan CTA WhatsApp), sejajar dengan tombol WhatsApp; URL resmi lengkap hanya di FAQ "Bagaimana cara bayar?",
+`/syarat/`, dan footer, supaya bagian Harga ringkas (permintaan pemilik).
+
+**Uji coba 7 hari (keputusan pemilik, 29 Okt 2026, hanya landing 3):** `TRIAL_DAYS` = 7. Batas uji coba yang
+diputuskan, data 1 bulan dan 10 kali simulasi harga, akan dijalankan di aplikasi (`shopee-profit-calc`) dan **belum ada**
+di sana. Teksnya sudah disiapkan di bagian Harga lewat `TRIAL_LIMITS` di `src/config.ts`, tapi tersembunyi selama
+`enforced` bernilai false. Saat aplikasi sudah membatasi: ubah `enforced` ke true, lalu tambahkan baris batasnya di
+`/syarat/`. Halaman Pengelola di aplikasi masih memakai tanggal berakhir bawaan 30 hari.
+
+**Video panduan (26 Okt 2026):** tutorial 8 menit di YouTube (`GUIDE_VIDEO` di `content.ts`) hanya ditautkan, tidak
+ditanam: di bawah tangga Cara kerja dan sebagai FAQ "Ada panduan cara pakainya?". Pemutar YouTube memasang cookie dan
+penyimpanan lokal, padahal `/privasi/` menyatakan halaman ini tidak memakai keduanya. Isi halaman
+Lynk.id (nama penjual, harga) belum bisa dicek dari lingkungan pengembangan dan harus dicocokkan pemilik.
+
+**Isi.** Klaim privasi, FAQ, dan footer memakai kalimat yang sudah dicocokkan dengan aplikasi di landing 2 dan `main`
+("tidak diambil", bukan "tidak dibaca"). Kolom data pembeli di lembar contoh tidak pernah diisi, bahkan dengan data rekaan:
+sejak awal tampil sebagai titik tersamar. Angka lembar adalah toko rekaan berlabel Contoh dan saling cocok (omzet 20,0 jt,
+untung per produk 3,4 jt, biaya lain 0,4 jt, untung bersih 3,0 jt). Ambang "Tipis" di lembar hanya untuk contoh. Pesan
+WhatsApp bawaan meminta akses dan uji coba gratis (`TRIAL_DAYS` hari, sejak 23 Okt 2026). `og.png` dibuat ulang dengan judul hero landing 3.
+
+**Screenshot** (semua di `src/landing3/content.ts`, file di `public/screens/`): terpasang sejak 22 Okt 2026 dari toko uji
+"Uji 1" (data contoh). Hero = Bab 1 Rekap, preview besar = Bab 2 "Dari omzet sampai untung", kecil = ringkasan halaman Iklan
+("iklan rugi Rp243 ribu"; di HP diganti satu kartu produk berlabel Takedown) dan Simulasi Harga saat harga jual belum
+diisi (rekomendasi harga). Rekap dari screenshot selebar 896px. Rasio bebas, karena bingkai mengikuti rasio gambar. Dari 768px bingkai tidak
+pernah lebih lebar dari ukuran asli gambar (`--nat`), karena screenshot yang diperbesar terlihat pecah; potongan dari
+sumber PNG disimpan sebagai WebP lossless. Screenshot 2x (DevTools DPR 2) akan membuat bingkai bisa lebih lebar dan
+tetap tajam di layar retina.
+Angka di screenshot (Rp1,85 juta, produk kosmetik) berbeda dengan lembar contoh di bagian Saring (Rp3 juta, produk
+pakaian); keduanya berlabel Contoh. Rasio 16:10: hero 2240×1400, preview besar 1776×1110, dua preview kecil 1280×800 (bagian layar yang
+dizoom). Tiap slot boleh punya potongan khusus HP (`srcMobile`, dipakai di bawah 768px lewat `<picture>`), disarankan
+1170×1100, karena screenshot desktop di HP mengecil sekitar 4 kali. Screenshot harus dari toko contoh. Begitu gambar
+dipasang, bingkai otomatis memberi label "Contoh" di bilah alamat dan keterangan "Data toko contoh, bukan hasil pengguna".
+
+**Yang sengaja tidak diambil dari skill:** loader, WebGL, transisi halaman (satu halaman, produk untuk seller dengan HP
+kelas menengah), dan halaman 404 khusus (butuh perubahan `wrangler.jsonc`; audit skill mencatatnya sebagai FAIL).
+
+**QA (build produksi, skrip `shoot.mjs` dan `audit.mjs` skill):** 0 pelanggaran axe, LCP HP 1,0 detik di CPU 4x lebih
+lambat dan 4G lambat, CLS 0, 60 fps, tanpa gulir horizontal di 390 dan 1440px, reduced motion tanpa teks tersembunyi,
+semua target hover utama bereaksi. Nilai kritik adalah **penilaian sendiri**, bukan kritikus terpisah.
+
+## Landing v2 (`/v2/`, branch `landing-5`, 29 Okt 2026)
+
+Halaman alternatif untuk diuji melawan landing utama, di rute terpisah `/v2/` (`v2/index.html`, kode di `src/v2/`).
+Ritmenya meniru halaman penjualan panjang yang ditunjuk pemilik (kadev.academy/tiktokbrandgrowthhack): masalah →
+studi kasus → sebelum/sesudah → cara kerja → isi aplikasi → harga → FAQ → penutup, dengan bar CTA bawah di HP.
+
+**Keputusan pemilik (29 Okt 2026):** kulit ikut dokumen ini (bagian dasar, bukan penyimpangan landing 3), testimoni
+dibuang, rute terpisah `/v2/`, kode sumber WhatsApp `V2`, `noindex`, studi kasus memakai toko rekaan, teks disetujui.
+
+**Yang sengaja tidak diambil dari halaman rujukan**, karena melanggar aturan isi di atas (README, R-17, R-18, R-36):
+testimoni, angka hasil ("20M+/bulan"), hitung mundur yang mulai ulang untuk setiap pengunjung, dan "Total Nilai" dengan
+harga per item rekaan. Penggantinya: studi kasus toko rekaan berlabel Contoh (toko pakaian yang sama dengan lembar
+"Saring" landing 3; hitungannya ditulis di `src/v2/content.ts`), strip tiga fakta layanan (uji coba, tiga laporan, waktu
+balas admin) di Cara kerja, dan daftar isi paket tanpa harga per baris.
+
+**Revisi "cerita dulu" (keputusan pemilik, 29 Okt 2026).** Versi pertama terasa sama dengan landing utama: kulit,
+komponen, dan kalimatnya sama, hanya urutannya yang beda. Supaya `/v2/` menguji hipotesis "cerita dulu, produk belakangan",
+hero kini dibuka dengan studi kasus: judul "Omzet Rp20 juta. Untung bersihnya Rp3 juta." dan lembar rekap Contoh (omzet
+sampai untung bersih, stiker Rugi untuk Celana Kulot). Penjelasan produk turun ke satu kalimat; screenshot Rekap dan strip
+fakta pindah ke Cara kerja. Lalu dua bagian baru: "Ke mana Rp17 juta-nya?" (bilah tinta per pos biaya, sekadar gambaran
+dengan angka tertulis) dan tabel per produk ("Produk dengan iklan paling besar justru rugi"), sebelum kartu "Kenapa bisa
+begitu". Judul hero sengaja netral, tanpa "cuma": untung 15% dari omzet bukan hasil yang buruk, dan kejutannya ada di
+selisih Rp17 juta serta produk yang rugi. Kalimat penutup bagian selisih memakai versi aman ("tidak tercatat di buku
+modal"), bukan "dipotong sebelum uangnya sampai", yang hanya benar untuk iklan Shopee. Teks tentang aplikasi tidak berubah. Penutup tidak menyebut diskon atau batas waktu. Kalau
+suatu saat ada promo bertanggal, hitung mundur hanya boleh ke tanggal itu.
+
+**Isi.** Setiap kalimat tentang aplikasi (cara kerja, fitur, privasi, harga, FAQ) disalin dari landing 3, yang sudah
+dicocokkan dengan aplikasi. Kalau salah satu berubah, ubah keduanya. Kartu "Kalau ini kamu" menggambarkan keadaan seller,
+bukan klaim aplikasi. Sisi "Sesudah" hanya menyebut apa yang ditampilkan aplikasi, ditutup kalimat "HitungCuan tidak
+menjamin toko untung" (sama dengan FAQ).
+
+**Komponen.** Memakai komponen landing 1 di `src/components/ui.tsx` (Section, H2, Cta, ExampleTag, Sticker) dan
+`BottomBar`/`SkipLink` dari `Bars.tsx`. Lembar putih 24px dengan `shadow-sheet` hanya untuk isi kerja (kartu "Yang
+sebenarnya", sisi Sesudah, kartu privasi, lembar harga, bingkai screenshot); kartu pembanding ("Yang terlihat", Sebelum)
+datar tanpa bayangan. Stiker Rugi (`loss`) dan Tipis (`sun`) dipakai sebagai status, selalu dengan kata dan ikon.
+Tombol Lynk.id berupa kotak bergaris, sama dengan landing 3. Tanpa GSAP, Lenis, atau JetBrains Mono; gerak hanya stiker
+tersetempel dan bar bawah HP.
+
+**Pengukuran.** `src/lib/whatsapp.ts` (`pageCode`) memberi kode `V2` di depan kode sumber untuk path `/v2/`: tanpa
+`?src=` jadi `HC-V2`, dengan `?src=tt01` jadi `HC-V2-TT01`. Properti `sumber` di Umami ikut berubah, jadi CTR dan chat
+`/v2/` terpisah dari landing utama.
+
+**Index.** `<meta name="robots" content="noindex">` di `v2/index.html` dan `X-Robots-Tag: noindex` untuk `/v2/*` di
+`public/_headers`. Sengaja tanpa canonical dan tanpa JSON-LD. Halaman tidak diblokir di `robots.txt`, supaya mesin pencari
+tetap bisa membaca `noindex`-nya. Gambar share masih `og.png` landing 3 ("Jangan cuma lihat omzet"), belum dibuat ulang
+untuk judul v2.
+
+**Kalau v2 dipilih:** pindahkan isinya ke `/`, hapus `v2/` dan `src/v2/`, input `v2` di `vite.config.ts`, `renderV2` di
+`src/entry-server.tsx` dan `scripts/prerender.mjs`, blok `/v2/*` di `public/_headers`, lalu perbarui bagian ini. Kalau
+ditolak, hapus hal yang sama tanpa memindahkan isinya.
 
 ## Warna
 
