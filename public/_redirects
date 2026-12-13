@@ -3,7 +3,7 @@
 # di dua baris pertama. Status 302 sengaja: tujuannya berganti, sedangkan 301 disimpan browser dan link lama terus dipakai.
 # Cara mengganti ada di README.md, bagian "Alamat pendek /coba dan /kartu".
 
-/coba    https://app.studioharel.id/#/coba?kode=GANTI-BIO-TIKTOK   302
+/coba    https://app.studioharel.id/#/coba?kode=KdDK1zhYCtXQg0QDvVHJBNqy   302
 /kartu   https://app.studioharel.id/#/coba?kode=GANTI-KARTU-HAREL  302
 
 # Versi dengan garis miring di akhir diteruskan ke baris di atas. Tidak perlu diubah.
